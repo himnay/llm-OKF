@@ -2,7 +2,8 @@
 
 <img src="image/spring-logo.png" alt="logo" width="80"/>
 
-## <span style="color:hsl(315,80%,58%)">Table of contents</span>
+<a id="table-of-contents"></a>
+## <span style="color:hsl(315,80%,58%)"><a name="h-00-table-of-contents"><img src="images/icons/heading/README/00-table-of-contents.svg" height="36" align="middle" alt="Table of contents"></a></span>
 
 1. 💡 [What is OKF?](#what-is-okf)
 2. 🤖 [Why OKF Instead of RAG?](#why-okf-instead-of-rag)
@@ -41,7 +42,7 @@ flowchart LR
 ---
 
 <a id="what-is-okf"></a>
-## <span style="color:hsl(92,80%,58%)">1. 💡 What is OKF?</span>
+## <span style="color:hsl(92,80%,58%)">1. 💡 <a name="h-01-what-is-okf"><img src="images/icons/heading/README/01-what-is-okf.svg" height="36" align="middle" alt="What is OKF?"></a></span>
 
 **OKF (Open Knowledge Format)** is a structured way to store knowledge as plain markdown files with YAML frontmatter. Each file is a self-contained knowledge document that describes one concept, pattern, or topic. The files are stored on disk — no database, no embeddings.
 
@@ -76,7 +77,7 @@ A special `index.md` file is automatically generated, listing every knowledge fi
 ---
 
 <a id="why-okf-instead-of-rag"></a>
-## <span style="color:hsl(230,80%,58%)">2. 🤖 Why OKF Instead of RAG?</span>
+## <span style="color:hsl(230,80%,58%)">2. 🤖 <a name="h-02-why-okf-instead-of-rag"><img src="images/icons/heading/README/02-why-okf-instead-of-rag.svg" height="36" align="middle" alt="Why OKF Instead of RAG?"></a></span>
 
 **RAG (Retrieval-Augmented Generation)** is the common approach: embed documents as vectors, store them in a vector database, and retrieve the nearest chunks when a query comes in. RAG has significant downsides:
 
@@ -117,7 +118,7 @@ The trade-off is that OKF relies on the LLM's ability to reason over the index a
 ---
 
 <a id="how-it-works--step-by-step"></a>
-## <span style="color:hsl(7,80%,58%)">3. 🔹 How It Works — Step by Step</span>
+## <span style="color:hsl(7,80%,58%)">3. 🔹 <a name="h-03-how-it-works-step-by-step"><img src="images/icons/heading/README/03-how-it-works-step-by-step.svg" height="36" align="middle" alt="How It Works — Step by Step"></a></span>
 
 ### <span style="color:hsl(145,80%,58%)">Phase 1: GitHub Sync</span>
 
@@ -212,7 +213,7 @@ The file list comes from the navigation LLM, and its prompt contains the user's 
 ---
 
 <a id="multi-module-architecture"></a>
-## <span style="color:hsl(60,80%,50%)">4. 🏗️ Multi-Module Architecture</span>
+## <span style="color:hsl(60,80%,50%)">4. 🏗️ <a name="h-04-multi-module-architecture"><img src="images/icons/heading/README/04-multi-module-architecture.svg" height="36" align="middle" alt="Multi-Module Architecture"></a></span>
 
 The project is structured as a **multi-module Maven project**. Each data source has its own module, making it easy to add new knowledge sources (Confluence, Notion, JIRA, local files, S3) without modifying existing code.
 
@@ -288,7 +289,7 @@ The navigator and chat service do not need to change at all — they read from `
 ---
 
 <a id="prompt-templates"></a>
-## <span style="color:hsl(335,80%,58%)">5. 🤖 Prompt Templates</span>
+## <span style="color:hsl(335,80%,58%)">5. 🤖 <a name="h-05-prompt-templates"><img src="images/icons/heading/README/05-prompt-templates.svg" height="36" align="middle" alt="Prompt Templates"></a></span>
 
 All LLM prompts are stored as **Spring AI StringTemplate (`.st`) files** under `okf-chat/src/main/resources/prompts/`. Variables use `{variableName}` syntax and are injected at runtime via `PromptTemplate.render(Map.of(...))`. `PromptTemplate` instances are constructed once at startup and reused across requests.
 
@@ -304,7 +305,7 @@ To change how the LLM selects files, how it answers questions, or how it generat
 ---
 
 <a id="database-schema"></a>
-## <span style="color:hsl(112,80%,58%)">6. 🗄️ Database Schema</span>
+## <span style="color:hsl(112,80%,58%)">6. 🗄️ <a name="h-06-database-schema"><img src="images/icons/heading/README/06-database-schema.svg" height="36" align="middle" alt="Database Schema"></a></span>
 
 Two tables are created automatically by **Flyway** on startup. You do not need to create them manually.
 
@@ -339,7 +340,7 @@ ShedLock acquires a named lock before each scheduled sync and releases it when d
 ---
 
 <a id="prerequisites"></a>
-## <span style="color:hsl(250,80%,58%)">7. 🔹 Prerequisites</span>
+## <span style="color:hsl(250,80%,58%)">7. 🔹 <a name="h-07-prerequisites"><img src="images/icons/heading/README/07-prerequisites.svg" height="36" align="middle" alt="Prerequisites"></a></span>
 
 <ul>
 
@@ -370,7 +371,7 @@ docker run -d --name okf-postgres \
 ---
 
 <a id="running-the-application"></a>
-## <span style="color:hsl(27,80%,58%)">8. 🚀 Running the Application</span>
+## <span style="color:hsl(27,80%,58%)">8. 🚀 <a name="h-08-running-the-application"><img src="images/icons/heading/README/08-running-the-application.svg" height="36" align="middle" alt="Running the Application"></a></span>
 
 Build and run the `okf-chat` module from the project root:
 
@@ -403,7 +404,7 @@ Subsequent syncs run automatically every hour.
 ---
 
 <a id="development"></a>
-## <span style="color:hsl(165,80%,58%)">9. 🔹 Development</span>
+## <span style="color:hsl(165,80%,58%)">9. 🔹 <a name="h-09-development"><img src="images/icons/heading/README/09-development.svg" height="36" align="middle" alt="Development"></a></span>
 
 ### <span style="color:hsl(302,80%,58%)">Hot Reload with Spring DevTools</span>
 
@@ -426,7 +427,7 @@ The `LlmOkfApplicationTests` context load test (`@SpringBootTest`) verifies the 
 ---
 
 <a id="configuration-reference"></a>
-## <span style="color:hsl(217,80%,58%)">10. 📚 Configuration Reference</span>
+## <span style="color:hsl(217,80%,58%)">10. 📚 <a name="h-10-configuration-reference"><img src="images/icons/heading/README/10-configuration-reference.svg" height="36" align="middle" alt="Configuration Reference"></a></span>
 
 All settings have sensible defaults. The only required variable is `GITHUB_REPO_URL`.
 
@@ -483,7 +484,7 @@ Using separate models lets you balance speed and quality: navigation runs on a f
 ---
 
 <a id="api-endpoints"></a>
-## <span style="color:hsl(132,80%,58%)">11. 🌐 API Endpoints</span>
+## <span style="color:hsl(132,80%,58%)">11. 🌐 <a name="h-11-api-endpoints"><img src="images/icons/heading/README/11-api-endpoints.svg" height="36" align="middle" alt="API Endpoints"></a></span>
 
 ### <span style="color:hsl(270,80%,58%)">Ask a Question</span>
 
@@ -639,7 +640,7 @@ GET /api-docs             # OpenAPI JSON specification
 ---
 
 <a id="knowledge-base-on-disk"></a>
-## <span style="color:hsl(67,80%,50%)">12. 🔹 Knowledge Base on Disk</span>
+## <span style="color:hsl(67,80%,50%)">12. 🔹 <a name="h-12-knowledge-base-on-disk"><img src="images/icons/heading/README/12-knowledge-base-on-disk.svg" height="36" align="middle" alt="Knowledge Base on Disk"></a></span>
 
 All knowledge files are stored under `OKF_KB_PATH` (default: `/home/himansu/projects/okf/wiki`):
 
@@ -674,7 +675,7 @@ Key points about how files are stored:
 ---
 
 <a id="implementation-notes"></a>
-## <span style="color:hsl(205,80%,58%)">13. 🔹 Implementation Notes</span>
+## <span style="color:hsl(205,80%,58%)">13. 🔹 <a name="h-13-implementation-notes"><img src="images/icons/heading/README/13-implementation-notes.svg" height="36" align="middle" alt="Implementation Notes"></a></span>
 
 ### <span style="color:hsl(342,80%,58%)">Frontmatter Parsing</span>
 
@@ -695,7 +696,7 @@ The sync loop now increments `skipped` **inline** when a file is unchanged (matc
 ---
 
 <a id="references"></a>
-## <span style="color:hsl(172,80%,58%)">14. 📚 References</span>
+## <span style="color:hsl(172,80%,58%)">14. 📚 <a name="h-14-references"><img src="images/icons/heading/README/14-references.svg" height="36" align="middle" alt="References"></a></span>
 
 <ul>
 
