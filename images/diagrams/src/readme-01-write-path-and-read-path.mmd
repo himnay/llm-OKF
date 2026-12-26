@@ -1,0 +1,12 @@
+flowchart TD
+    subgraph ingest["Sync — write path"]
+        gh[GitHub repo] -->|"1"| sync[Sync service]
+        sync -->|"2. convert via Ollama"| okf["OKF markdown files<br/>+ YAML frontmatter"]
+        okf -->|"3"| disk[("knowledge base<br/>on disk + index")]
+    end
+    subgraph query["Query — read path"]
+        q[Question] -->|"1"| agent[LLM agent]
+        agent -->|"2. read index"| disk
+        agent -->|"3. load full files"| disk
+        agent -->|"4. answer from content"| ans[Answer]
+    end
