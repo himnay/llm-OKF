@@ -8,9 +8,9 @@ spring:
   # Testcontainers @ServiceConnection fields in LlmOkfApplicationTests — kept here only
   # as fallback values for any test that doesn't bring up the containers.
   datasource:
-    url: jdbc:postgresql://localhost:5432/okf
-    username: okf
-    password: okf
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:postgres}
+    username: ${POSTGRES_USER:admin}
+    password: ${POSTGRES_PASSWORD:admin}
   flyway:
     enabled: true
   mongodb:

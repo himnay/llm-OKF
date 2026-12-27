@@ -15,9 +15,9 @@ spring:
     async:
       request-timeout: 120000
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/okf}
-    username: ${DB_USER:okf}
-    password: ${DB_PASSWORD:okf}
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:postgres}
+    username: ${POSTGRES_USER:admin}
+    password: ${POSTGRES_PASSWORD:admin}
     driver-class-name: org.postgresql.Driver
     hikari:
       maximum-pool-size: 5
