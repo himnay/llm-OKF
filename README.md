@@ -348,7 +348,7 @@ ShedLock acquires a named lock before each scheduled sync and releases it when d
 - Java 27 (the parent POM compiles for release 27)
 - Maven 3.9 or higher
 - The parent POM chain installed locally, because `com.org.llm:super-pom` and `learning-bom` are not on Maven Central: `(cd ~/projects/learning-bom && mvn -N install)`, then `(cd ~/projects/super-pom && mvn -N install)`
-- PostgreSQL (`docker compose -f docker-compose.postgres.yml up -d --wait`), MongoDB and Redis (`docker compose up -d` starts both, plus the observability stack)
+- PostgreSQL 19 on the machine itself (`localhost:5432`, database `postgres`, `admin` / `admin`), MongoDB and Redis (`docker compose up -d` starts both, plus the observability stack)
 - Ollama running locally with at least one model pulled
 
 </ul>
@@ -359,14 +359,6 @@ ollama pull llama4:scout
 
 # Pull the extraction model (used for converting source files to OKF docs)
 ollama pull qwen3.6:27b
-
-# Start PostgreSQL via Docker (one-liner for local dev)
-docker run -d --name okf-postgres \
-  -e POSTGRES_DB=postgres \
-  -e POSTGRES_USER=admin \
-  -e POSTGRES_PASSWORD=admin \
-  -p 5432:5432 \
-  postgres:16
 ```
 
 ---
