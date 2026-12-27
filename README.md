@@ -92,6 +92,11 @@ A special `index.md` file is automatically generated, listing every knowledge fi
 
 The trade-off is that OKF relies on the LLM's ability to reason over the index and select relevant files — it works best when files have clear, descriptive `description` frontmatter and when the repository contains conceptual knowledge (not millions of tiny files).
 
+<img src="images/tables/README/why-okf-instead-of-rag.webp" width="700" alt="Table: Why OKF Instead of RAG? (Storage, Retrieval, Chunking, Infrastructure, Source updates, Readable, Best for)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Why OKF Instead of RAG? -->
 | Aspect         | RAG                            | OKF                                 |
 |----------------|--------------------------------|-------------------------------------|
 | Storage        | Vector DB                      | Plain markdown files on disk        |
@@ -101,6 +106,8 @@ The trade-off is that OKF relies on the LLM's ability to reason over the index a
 | Source updates | Re-embed on change             | Auto-sync from GitHub hourly        |
 | Readable       | No — vectors are opaque        | Yes — markdown files                |
 | Best for       | Large corpora, semantic search | Structured repos, curated knowledge |
+
+</details>
 
 ---
 
@@ -280,12 +287,19 @@ The navigator and chat service do not need to change at all — they read from `
 
 All LLM prompts are stored as **Spring AI StringTemplate (`.st`) files** under `okf-chat/src/main/resources/prompts/`. Variables use `{variableName}` syntax and are injected at runtime via `PromptTemplate.render(Map.of(...))`. `PromptTemplate` instances are constructed once at startup and reused across requests.
 
+<img src="images/tables/README/prompt-templates.webp" width="700" alt="Table: Prompt Templates (navigation.st, system.st, extraction-md.st, extraction-code.st)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Prompt Templates -->
 | File                 | Used by                              | Variables                                                        |
 |----------------------|--------------------------------------|------------------------------------------------------------------|
 | `navigation.st`      | `OkfNavigator.findRelevantFiles()`   | `index`, `query`, `maxFilesPerQuery`                             |
 | `system.st`          | `OkfChatService` (chat + stream)     | `context`                                                        |
 | `extraction-md.st`   | `GitHubSyncService` — markdown files | `gitPath`, `preview`, `sourceUrl`, `repo`, `timestamp`           |
 | `extraction-code.st` | `GitHubSyncService` — code files     | `gitPath`, `sourceUrl`, `lang`, `truncated`, `repo`, `timestamp` |
+
+</details>
 
 To change how the LLM selects files, how it answers questions, or how it generates OKF documents — edit the `.st` files directly. No Java recompile needed with DevTools active.
 
@@ -348,9 +362,9 @@ ollama pull qwen3.6:27b
 
 # Start PostgreSQL via Docker (one-liner for local dev)
 docker run -d --name okf-postgres \
-  -e POSTGRES_DB=okf \
-  -e POSTGRES_USER=okf \
-  -e POSTGRES_PASSWORD=okf \
+  -e POSTGRES_DB=postgres \
+  -e POSTGRES_USER=admin \
+  -e POSTGRES_PASSWORD=admin \
   -p 5432:5432 \
   postgres:16
 ```
@@ -418,6 +432,11 @@ The `LlmOkfApplicationTests` context load test (`@SpringBootTest`) verifies the 
 
 All settings have sensible defaults. The only required variable is `GITHUB_REPO_URL`.
 
+<img src="images/tables/README/configuration-reference.webp" width="671" alt="Table: Configuration Reference (GITHUB_REPO_URL, GITHUB_TOKEN, SERVER_PORT, OLLAMA_BASE_URL, OLLAMA_MODEL, OLLAMA_CTX, OKF_NAV_MODEL, OKF_EXTRACTION_MODEL, OKF_KB_PATH, OKF_MAX_FILES, OKF_SYNC_INTERVAL_MS, …)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Configuration Reference -->
 | Environment Variable       | Default                                                  | Description                                                       |
 |----------------------------|----------------------------------------------------------|-------------------------------------------------------------------|
 | `GITHUB_REPO_URL`          | *(required)*                                             | Full URL of the GitHub repo to sync                               |
@@ -434,9 +453,11 @@ All settings have sensible defaults. The only required variable is `GITHUB_REPO_
 | `OKF_SYNC_ENABLED`         | `true`                                                   | Set to `false` to disable the scheduler                           |
 | `OKF_SYNC_ON_STARTUP`      | `true`                                                   | Sync immediately on startup                                       |
 | `OKF_LLM_SUMMARIZE`        | `true`                                                   | Use LLM to generate knowledge docs; `false` wraps raw content     |
-| `DB_URL`                   | `jdbc:postgresql://localhost:5432/okf`                   | PostgreSQL JDBC URL                                               |
-| `DB_USER`                  | `okf`                                                    | Database username                                                 |
-| `DB_PASSWORD`              | `okf`                                                    | Database password                                                 |
+| `POSTGRES_HOST`            | `localhost`                                              | PostgreSQL host                                                   |
+| `POSTGRES_PORT`            | `5432`                                                   | PostgreSQL port                                                   |
+| `POSTGRES_DB`              | `postgres`                                               | Database name                                                     |
+| `POSTGRES_USER`            | `admin`                                                    | Database username                                                 |
+| `POSTGRES_PASSWORD`        | `admin`                                                    | Database password                                                 |
 | `REDIS_HOST`               | `localhost`                                              | Redis host                                                        |
 | `REDIS_PORT`               | `6379`                                                   | Redis port                                                        |
 | `MONGO_URI`                | `mongodb://okf:okf@localhost:27017/okf?authSource=admin` | MongoDB connection (LLM model catalog + enrichment cache)         |
@@ -455,16 +476,25 @@ All settings have sensible defaults. The only required variable is `GITHUB_REPO_
 | `OKF_MCP_CARD_MAX_CHARS`   | `12000`                                                  | Max model-card characters fed to the enrichment LLM               |
 | `OKF_MCP_CACHE_TTL_HOURS`  | `168`                                                    | Enriched profile cache TTL (default 7 days)                       |
 
+</details>
+
 ### <span style="color:hsl(355,80%,58%)">Three LLM Roles</span>
 
 The application uses **three separate LLM clients**, each tuned for its task:
 
+<img src="images/tables/README/the-application-uses-three-separate-llm-clients-ea.webp" width="860" alt="Table: The application uses three separate LLM clients, each tuned for its task (Chat, Navigation, Extraction, Enrichment)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: The application uses three separate LLM clients, each tuned for its task -->
 | Role       | Bean                   | Model env var          | Temperature | Purpose                                                             |
 |------------|------------------------|------------------------|-------------|---------------------------------------------------------------------|
 | Chat       | `chatClient` (primary) | `OLLAMA_MODEL`         | 0.3         | Answers user questions with full file context + model-catalog tools |
 | Navigation | `navigationChatClient` | `OKF_NAV_MODEL`        | 0.0         | Selects relevant files from index — deterministic                   |
 | Extraction | `extractionChatClient` | `OKF_EXTRACTION_MODEL` | 0.2         | Converts source files into OKF knowledge docs at sync time          |
 | Enrichment | `enrichmentChatClient` | `OKF_MCP_ENRICH_MODEL` | 0.3         | Writes 1-2 page model profiles from Hugging Face cards              |
+
+</details>
 
 Using separate models lets you balance speed and quality: navigation runs on a fast small model (low latency per query), extraction runs on a quality model (runs once per file at sync time, quality matters more than speed).
 
