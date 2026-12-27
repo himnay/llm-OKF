@@ -1,17 +1,16 @@
-${AnsiColor.BRIGHT_CYAN}
-   ___  _  ______
-  / _ \| |/ /  __|
- | | | | ' /| |_
- | |_| | . \|  _|
-  \___/|_|\_\_|
-${AnsiColor.BRIGHT_WHITE}
-  Open Knowledge Format — RAG without vectors
-  Navigate knowledge like an agent. No embeddings. No chunking. No vector DB.
-
-${AnsiColor.BRIGHT_GREEN}
-:: Application    : ${spring.application.name}
-:: Spring Boot    : ${spring-boot.version}
-:: Port           : ${server.port}
-:: Ollama Model   : ${spring.ai.ollama.chat.model}
-:: Java           : ${java.version}
+${AnsiColor.51}   ___  _  ______
+${AnsiColor.45}  / _ \| |/ /  __|
+${AnsiColor.39} | | | | ' /| |_
+${AnsiColor.63} | |_| | . \|  _|
+${AnsiColor.99}  \___/|_|\_\_|
 ${AnsiColor.DEFAULT}
+${AnsiColor.GREEN} :: okf-chat ::${AnsiColor.DEFAULT}           (v0.0.1-SNAPSHOT)
+${AnsiColor.GREEN} :: Spring Boot ::${AnsiColor.DEFAULT}        (${spring-boot.version})
+${AnsiColor.GREEN} :: Java ::${AnsiColor.DEFAULT}               (${java.version})
+${AnsiColor.GREEN} :: Port ::${AnsiColor.DEFAULT}               ${server.port:8080}
+${AnsiColor.GREEN} :: Database ::${AnsiColor.DEFAULT}           ${spring.datasource.url}
+${AnsiColor.GREEN} :: Ollama Model ::${AnsiColor.DEFAULT}       ${spring.ai.ollama.chat.model}
+${AnsiColor.GREEN} :: Profile ::${AnsiColor.DEFAULT}            ${spring.profiles.active:default}
+
+ Open Knowledge Format — RAG without vectors
+ Navigate knowledge like an agent. No embeddings. No chunking. No vector DB.
